@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8">
+<title>日記</title>
+</head>
+<body>
+	<h1>日記</h1>
+	こんにちは、[[${@account.name}]]さん
+	
+	<th:block th:if="${error}=='error'">
+		<p style="color: red;">タイトルの内容を入力してください</p>
+	</th:block>
+
+	<form action="/blog" method="post">
+		<p>
+			<input type="text" name="title" placeholder="タイトル">
+		</p>
+		<select name="mood">
+			<option value="1">( ﾟДﾟ)</option>
+			<option value="2">(*'ω'*)</option>
+			<option value="3">(*^▽^*)</option>
+		</select>
+		<p>
+			<textarea name="content" placeholder="内容"></textarea>
+		</p>
+		<p>
+			<button>投稿する</button>
+		</p>
+	</form>
+	<hr>
+	<table style="width:100%" border="1">
+		<tr>
+			<th>日時</th>
+			<th>タイトル</th>
+			<th>気分</th>
+			<th>内容</th>
+		</tr>
+		<tr th:each="post:${@postList.posts}">
+			<td th:text="${post.createdAt}"></td>
+			<td th:text="${post.title}"></td>
+			<th>
+				<span th:if="${post.mood}==1">( ﾟДﾟ)</span>
+				<span th:if="${post.mood}==2">(*'ω'*)</span>
+				<span th:if="${post.mood}==3">(*^▽^*)</span>
+			</th>
+			<th>
+				<a th:if="${#strings.startsWith(post.content, 'http://') or #strings.startsWith(post.content, 'https://')}" th:href="${post.content}" th:text="${post.content}"></a>
+				<p th:unless="${#strings.startsWith(post.content, 'http://') or #strings.startsWith(post.content, 'https://')}" th:text="${post.content}"></p>
+			</th>
+		</tr>
+	</table>
+	<a href="/logout">すべてクリアする</a>
+</body>
+</html>

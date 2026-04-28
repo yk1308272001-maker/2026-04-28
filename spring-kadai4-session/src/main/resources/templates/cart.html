@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8">
+<title>Insert title here</title>
+</head>
+<body>
+	<h1>ショッピングカート</h1>
+	<br>
+	こんにちは、[[${@account.name}]]さん
+	<p>
+		<form action="/cart/add" method="post">
+			<input type="text" name="name" placeholder="商品名">
+			<input type="number" name="price" placeholder="価格">
+			<button>カートに追加</button>
+		</form>
+	</p>
+	
+	<br>
+	<table th:if="${@cart.carts.size() > 0}" border="1">
+		<tr>
+			<th>商品名</th>
+			<th>価格</th>
+		</tr>
+		<tr th:each="cartList:${@cart.carts}">
+			<td th:text="${cartList.name}"></td>
+			<td th:text="${cartList.price}"></td>
+		</tr>
+	</table>
+	
+	<br>
+	<a href="/cart/clear">カートのクリア</a>
+	<br>
+	<a href="/cart/logout">ログアウト</a>
+</body>
+</html>
